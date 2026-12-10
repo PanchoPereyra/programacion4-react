@@ -7,8 +7,8 @@ interface OfertaProps {
 
 export function Oferta(props: OfertaProps) {
   return (
-    <div className="items-center border border-slate-300 rounded-xl p-5 w-48 bg-white shadow-sm
-                 transition-all duration-300 ease-out cursor-pointer
+    <div className="w-48 cursor-pointer rounded-xl border border-slate-300 bg-white p-5 text-center shadow-sm
+                 transition-all duration-300 ease-out
                  hover:bg-emerald-50 hover:border-emerald-500 hover:scale-105 hover:-translate-y-1 hover:shadow-lg">
       <h2 className="font-bold">{props.nombre}</h2>
 

@@ -26,8 +26,8 @@ export function Compra() {
   };
 
   return (
-    <div className="p-6 rounded-xl border border-gray-200">
-      <div className="flex gap-2 mb-4 ">
+    <div className="mx-auto w-fit max-w-full rounded-xl border border-gray-200 p-6">
+      <div className="mb-4 flex flex-wrap justify-center gap-2">
         <input 
           type="text"
           value={texto}
@@ -44,9 +44,9 @@ export function Compra() {
       </div>
 
       {items.length === 0 ? (
-        <p>No hay nada para comprar</p>
+        <p className="text-center">No hay nada para comprar</p>
       ) : (
-        <ul className="list-disc pl-5 space-y-2">
+        <ul className="mx-auto w-fit list-disc space-y-2 pl-5">
           {items.map(item => (
             <li key={item.id} className="flex items-center gap-2">
               <span>{item.texto}</span>

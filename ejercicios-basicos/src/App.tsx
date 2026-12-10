@@ -5,7 +5,7 @@ import { Compra } from './Ej5'
 import { Conversion } from './Ej4'
 import { MostrarOcultar } from './Ej3'
 import { Oferta } from './Ej7'
-import { Producto } from './Ej1'
+import EjercicioUno from './Ej1'
 
 function App() {
   return (
@@ -14,15 +14,10 @@ function App() {
         Ejercicios básicos de React
       </h1>
 
-      <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
+      <div className="mx-auto grid max-w-3xl gap-6">
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="mb-4 text-xl font-bold">Ejercicio 1: Producto</h2>
-          <Producto
-            nombre="Yerba mate"
-            precio={4500}
-            stock={12}
-            descripcion="Yerba mate tradicional"
-          />
+          <EjercicioUno />
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
@@ -32,27 +27,39 @@ function App() {
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="mb-4 text-xl font-bold">Ejercicio 3: Mostrar/Ocultar</h2>
-          <MostrarOcultar significado="JavaScript es un lenguaje de programación utilizado para crear interactividad en sitios web." />
+          <div className="flex justify-center">
+            <MostrarOcultar significado="JavaScript es un lenguaje de programación utilizado para crear interactividad en sitios web." />
+          </div>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="mb-4 text-xl font-bold">Ejercicio 4: Conversión</h2>
-          <Conversion />
+          <div className="flex justify-center">
+            <Conversion />
+          </div>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="mb-4 text-xl font-bold">Ejercicio 5: Lista de compras</h2>
-          <Compra />
+          <div className="flex justify-center">
+            <Compra />
+          </div>
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="mb-4 text-xl font-bold">Ejercicio 6: Buscador</h2>
-          <Buscador />
+          <div className="flex justify-center">
+            <Buscador />
+          </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 md:col-span-2">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="mb-4 text-xl font-bold">Ejercicio 7: Oferta</h2>
-          <Oferta nombre="Auriculares" precio={25000} stock={5} oferta />
+          <div className="flex flex-wrap justify-center gap-4">
+            <Oferta nombre="Auriculares" precio={25000} stock={5} oferta />
+            <Oferta nombre="Teclado Mecánico" precio={85000} stock={12} oferta />
+            <Oferta nombre="Mouse Inalámbrico" precio={42000} stock={0} oferta />
+          </div>
         </section>
       </div>
     </main>

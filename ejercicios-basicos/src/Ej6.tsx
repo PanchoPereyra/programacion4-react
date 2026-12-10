@@ -10,7 +10,7 @@ export function Buscador() {
   });
 
   return (
-    <div className="p-6 border border-gray-200 rounded-2xl">
+    <div className="mx-auto w-fit max-w-full rounded-2xl border border-gray-200 p-6">
       <input 
         type="text"
         value={busqueda}
@@ -18,9 +18,9 @@ export function Buscador() {
         className="border p-2 rounded mb-4"
       />
 
-      <p className="mb-2">{resultado.length} resultados</p>
+      <p className="mb-2 text-center">{resultado.length} resultados</p>
 
-      <ul className="list-disc pl-5">
+      <ul className="mx-auto w-fit list-disc pl-5">
         {resultado.map((lenguaje) => (
           <li key={lenguaje}>{lenguaje}</li>
         ))}

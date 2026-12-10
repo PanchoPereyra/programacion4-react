@@ -1,0 +1,177 @@
+import { useEffect, useState } from 'react'
+import type { SubmitEvent } from 'react'
+
+interface User {
+  id: number
+  name: string
+}
+// GET /user/{id} trae email, edad, país y roles.
+interface UserDetail extends User {
+  email: string
+  age: number
+  country: { id: number; name: string } | null
+  roles: { id: number; name: string }[]
+}
+
+type Mode = 'all' | 'search'
+
+export function UserList({ token }: { token: string }) {
+  const [users, setUsers] = useState<User[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [me, setMe] = useState<User | null>(null)
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+  const [detail, setDetail] = useState<UserDetail | null>(null)
+  const [detailError, setDetailError] = useState<string | null>(null)
+  const [mode, setMode] = useState<Mode>('all')
+  const [searchText, setSearchText] = useState('')
+  const [search, setSearch] = useState('')
+
+  // Lista de usuarios
+  useEffect(() => {
+    let ignore = false // descarta respuestas que llegan tarde
+    setLoading(true)
+    setError(null)
+
+    let path = '/user'
+    if (mode === 'search') path = `/user/search/${encodeURIComponent(search)}`
+
+    fetch(`${import.meta.env.VITE_API_URL}${path}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(async (response) => {
+        const data = await response.json()
+        if (ignore) return
+        if (!response.ok) {
+          setError(data.detail) // un 401, 403 o 404 trae un objeto, no una lista
+          return
+        }
+        setUsers(data)
+      })
+      .catch(() => {
+        if (!ignore) setError('No se pudo conectar con la API')
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false)
+      })
+
+    return () => {
+      ignore = true
+    }
+  }, [token, mode, search])
+
+  // Quién soy: GET /user/me/id → GET /user/{id}
+  useEffect(() => {
+    let ignore = false
+    const headers = { Authorization: `Bearer ${token}` }
+    const api = import.meta.env.VITE_API_URL
+
+    fetch(`${api}/user/me/id`, { headers })
+      .then((response) => {
+        return response.json()
+      })
+      .then(({ id }) => fetch(`${api}/user/${id}`, { headers }))
+      .then((response) => response.json())
+      .then((data) => {
+        if (!ignore) setMe(data)
+      })
+      .catch(() => {})
+
+    return () => {
+      ignore = true
+    }
+  }, [token])
+
+  // Detalle: cada vez que cambia el id elegido, se pide de nuevo.
+  useEffect(() => {
+    if (selectedId === null) return
+    let ignore = false
+    setDetail(null)
+    setDetailError(null)
+
+    fetch(`${import.meta.env.VITE_API_URL}/user/${selectedId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(async (response) => {
+        const data = await response.json()
+        if (ignore) return
+        if (!response.ok) {
+          setDetailError(data.detail)
+          return
+        }
+        setDetail(data)
+      })
+      .catch(() => {
+        if (!ignore) setDetailError('No se pudo conectar con la API')
+      })
+
+    return () => {
+      ignore = true
+    }
+  }, [selectedId, token])
+
+  function handleSearch(event: SubmitEvent) {
+    event.preventDefault()
+    const text = searchText.trim()
+    if (!text) return
+    setSearch(text)
+    setMode('search')
+  }
+
+  function clearSearch() {
+    setSearchText('')
+    setSearch('')
+    setMode('all')
+  }
+
+  return (
+    <>
+      <h1>Hola, {me?.name}</h1>
+
+      <form onSubmit={handleSearch}>
+        <input
+          placeholder="Buscar por nombre"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+        />
+        <button type="submit">Buscar</button>
+        <button type="button" onClick={clearSearch}>
+          Limpiar
+        </button>
+      </form>
+
+      {loading && <p>Cargando...</p>}
+      {error && <p>{error}</p>}
+
+      {!loading && !error && (
+        <ul>
+          {users.map((user) => (
+            <li key={user.id}>
+              <button type="button" onClick={() => setSelectedId(user.id)}>
+                {user.name}
+              </button>
+            </li>
+          ))}
+          {users.length === 0 && <li>Sin resultados.</li>}
+        </ul>
+      )}
+
+      {selectedId !== null && (
+        <section>
+          <h2>Detalle</h2>
+          {detailError && <p>{detailError}</p>}
+          {!detail && !detailError && <p>Cargando...</p>}
+          {detail && (
+            <ul>
+              <li>Nombre: {detail.name}</li>
+              <li>Email: {detail.email}</li>
+              <li>Edad: {detail.age}</li>
+              <li>País: {detail.country?.name ?? 'Sin país'}</li>
+              <li>Roles: {detail.roles.map((r) => r.name).join(', ') || 'ninguno'}</li>
+            </ul>
+          )}
+        </section>
+      )}
+    </>
+  )
+}
