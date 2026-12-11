@@ -30,12 +30,57 @@ export function AltaPersona({ token, alCrear, vencida }: { token: string; alCrea
     } catch { setAviso("No se pudo conectar"); }
   }
 
-  return <section className="panel alta"><h2>Nueva persona</h2><form onSubmit={guardar}>
-    <input placeholder="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} required />
-    <input type="number" placeholder="Edad" min="0" value={edad} onChange={(e) => setEdad(e.target.value)} required />
-    <input type="email" placeholder="Correo" value={correo} onChange={(e) => setCorreo(e.target.value)} required />
-    <input type="password" placeholder="Clave" minLength={4} value={clave} onChange={(e) => setClave(e.target.value)} required />
-    <select value={pais} onChange={(e) => setPais(e.target.value)}><option value="1">Argentina</option><option value="2">Brasil</option></select>
-    <button>Crear</button>
-  </form>{aviso && <p className="alerta">{aviso}</p>} {correcto && <p className="correcto">{correcto}</p>}</section>;
+  return (
+    <section className="mb-[18px] rounded-xl border border-[#dbe2e8] bg-white p-[22px]">
+      <h2 className="my-[0.83em] text-[1.5em] font-bold">Nueva persona</h2>
+      <form className="flex flex-wrap items-center gap-2" onSubmit={guardar}>
+        <input
+          className="min-w-0 flex-[1_1_150px] rounded-md border border-[#bcc7d0] px-[10px] py-[9px]"
+          placeholder="Nombre"
+          value={nombre}
+          onChange={(e) => setNombre(e.target.value)}
+          required
+        />
+        <input
+          className="min-w-0 flex-[1_1_150px] rounded-md border border-[#bcc7d0] px-[10px] py-[9px]"
+          type="number"
+          placeholder="Edad"
+          min="0"
+          value={edad}
+          onChange={(e) => setEdad(e.target.value)}
+          required
+        />
+        <input
+          className="min-w-0 flex-[1_1_150px] rounded-md border border-[#bcc7d0] px-[10px] py-[9px]"
+          type="email"
+          placeholder="Correo"
+          value={correo}
+          onChange={(e) => setCorreo(e.target.value)}
+          required
+        />
+        <input
+          className="min-w-0 flex-[1_1_150px] rounded-md border border-[#bcc7d0] px-[10px] py-[9px]"
+          type="password"
+          placeholder="Clave"
+          minLength={4}
+          value={clave}
+          onChange={(e) => setClave(e.target.value)}
+          required
+        />
+        <select
+          className="min-w-0 flex-[1_1_150px] rounded-md border border-[#bcc7d0] px-[10px] py-[9px]"
+          value={pais}
+          onChange={(e) => setPais(e.target.value)}
+        >
+          <option value="1">Argentina</option>
+          <option value="2">Brasil</option>
+        </select>
+        <button className="cursor-pointer rounded-md bg-[#325f8c] px-[14px] py-[9px] text-white">
+          Crear
+        </button>
+      </form>
+      {aviso && <p className="my-4 font-bold text-[#b3261e]">{aviso}</p>}
+      {correcto && <p className="my-4 font-bold text-[#2e7d32]">{correcto}</p>}
+    </section>
+  );
 }

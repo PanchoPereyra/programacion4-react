@@ -38,8 +38,11 @@ export default function Inicio() {
 
   if (sesion) {
     return (
-      <section className="pantalla">
-        <button className="boton-salida" onClick={cerrarSesion}>
+      <section className="mx-auto max-w-[980px] px-5 py-7">
+        <button
+          className="mb-5 ml-auto block cursor-pointer rounded-md bg-[#7a3e3e] px-[14px] py-[9px] text-white"
+          onClick={cerrarSesion}
+        >
           Cerrar sesión
         </button>
         <Personas token={sesion} />
@@ -48,29 +51,39 @@ export default function Inicio() {
   }
 
   return (
-    <section className="pantalla login">
-      <form className="tarjeta formulario" onSubmit={iniciarSesion}>
-        <h1>Acceso</h1>
-        <label>
+    <section className="mx-auto grid min-h-screen max-w-[980px] place-items-center px-5 py-7">
+      <form
+        className="mb-[18px] grid w-[min(360px,100%)] gap-3.5 rounded-xl border border-[#dbe2e8] bg-white p-[22px]"
+        onSubmit={iniciarSesion}
+      >
+        <h1 className="my-[0.67em] text-[2em] font-bold">Acceso</h1>
+        <label className="grid gap-1.5 font-bold">
           Email
           <input
+            className="min-w-0 rounded-md border border-[#bcc7d0] px-[10px] py-[9px]"
             type="email"
             value={correo}
             onChange={(event) => setCorreo(event.target.value)}
             required
           />
         </label>
-        <label>
+        <label className="grid gap-1.5 font-bold">
           Contraseña
           <input
+            className="min-w-0 rounded-md border border-[#bcc7d0] px-[10px] py-[9px]"
             type="password"
             value={clave}
             onChange={(event) => setClave(event.target.value)}
             required
           />
         </label>
-        <button type="submit">Entrar</button>
-        {mensaje && <p className="mensaje-error">{mensaje}</p>}
+        <button
+          className="cursor-pointer rounded-md bg-[#325f8c] px-[14px] py-[9px] text-white"
+          type="submit"
+        >
+          Entrar
+        </button>
+        {mensaje && <p className="my-4 font-bold text-[#b3261e]">{mensaje}</p>}
       </form>
     </section>
   );

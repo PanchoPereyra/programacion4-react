@@ -52,19 +52,28 @@ export function Personas({ token }: { token: string }) {
     cargar();
   }, [token]);
 
-  if (fallo) return <p className="mensaje-error">{fallo}</p>;
+  if (fallo) return <p className="my-4 font-bold text-[#b3261e]">{fallo}</p>;
 
   return (
-    <main>
-      <h1>{usuarioActual ? `Bienvenido, ${usuarioActual}` : "Bienvenido"}</h1>
-      <div className="contenido">
-        <section className="tarjeta">
-          <h2>Directorio</h2>
-          <ul className="lista-personas">
+    <main className="mx-auto max-w-[980px] px-5 py-7">
+      <h1 className="my-[0.67em] text-[2em] font-bold">
+        {usuarioActual ? `Bienvenido, ${usuarioActual}` : "Bienvenido"}
+      </h1>
+      <div className="grid grid-cols-[1fr_1.5fr] items-start gap-[18px] max-[700px]:grid-cols-1">
+        <section className="mb-[18px] min-w-0 rounded-xl border border-[#dbe2e8] bg-white p-[22px]">
+          <h2 className="my-[0.83em] text-[1.5em] font-bold">Directorio</h2>
+          <ul className="m-0 list-none p-0">
             {users.map((user) => (
-              <li key={user.id}>
+              <li
+                className="flex items-center justify-between gap-2 border-b border-[#edf0f2] py-[7px]"
+                key={user.id}
+              >
                 <button
-                  className={seleccion === user.id ? "persona activa" : "persona"}
+                  className={`flex-1 cursor-pointer rounded-md border-0 px-1 py-2 text-left text-[#325f8c] ${
+                    seleccion === user.id
+                      ? "bg-[#edf4fa] pl-2.5 font-bold"
+                      : "bg-transparent"
+                  }`}
                   onClick={() => setSeleccion(user.id)}
                 >
                   {user.name}
@@ -74,11 +83,11 @@ export function Personas({ token }: { token: string }) {
           </ul>
         </section>
 
-        <section className="tarjeta detalle">
+        <section className="mb-[18px] min-w-0 rounded-xl border border-[#dbe2e8] bg-white p-[22px]">
           {seleccion ? (
             <FichaPersona token={token} id={seleccion} />
           ) : (
-            <p>Seleccione una persona de la lista.</p>
+            <p className="my-4">Seleccione una persona de la lista.</p>
           )}
         </section>
       </div>

@@ -3,6 +3,9 @@ import { Ficha } from "./Ficha";
 
 type Persona = { id: number; name: string };
 
+const panel =
+  "mb-[18px] min-w-0 rounded-xl border border-[#dbe2e8] bg-white p-[22px]";
+
 export function Directorio({ token }: { token: string }) {
   const [personas, setPersonas] = useState<Persona[]>([]);
   const [nombre, setNombre] = useState("");
@@ -33,19 +36,37 @@ export function Directorio({ token }: { token: string }) {
     iniciar();
   }, [token]);
 
-  if (estado) return <p className="alerta">{estado}</p>;
+  if (estado) return <p className="my-4 font-bold text-[#b3261e]">{estado}</p>;
   return (
     <>
-      <h1>{nombre ? `Hola, ${nombre}` : "Hola"}</h1>
-      <div className="dos-columnas">
-        <section className="panel">
-          <h2>Personas</h2>
-          <ul>{personas.map((p) => (
-            <li key={p.id}><button className="texto" onClick={() => setElegida(p.id)}>{p.name}</button></li>
-          ))}</ul>
+      <h1 className="my-[0.67em] text-[2em] font-bold">
+        {nombre ? `Hola, ${nombre}` : "Hola"}
+      </h1>
+      <div className="grid grid-cols-[1fr_1.5fr] items-start gap-[18px] max-[700px]:grid-cols-1">
+        <section className={panel}>
+          <h2 className="my-[0.83em] text-[1.5em] font-bold">Personas</h2>
+          <ul className="m-0 list-none p-0">
+            {personas.map((p) => (
+              <li
+                className="flex items-center justify-between gap-2 border-b border-[#edf0f2] py-[7px]"
+                key={p.id}
+              >
+                <button
+                  className="flex-1 cursor-pointer border-0 bg-transparent px-1 py-2 text-left text-[#325f8c]"
+                  onClick={() => setElegida(p.id)}
+                >
+                  {p.name}
+                </button>
+              </li>
+            ))}
+          </ul>
         </section>
-        <section className="panel">
-          {elegida ? <Ficha token={token} id={elegida} /> : <p>Elige una persona.</p>}
+        <section className={panel}>
+          {elegida ? (
+            <Ficha token={token} id={elegida} />
+          ) : (
+            <p className="my-4">Elige una persona.</p>
+          )}
         </section>
       </div>
     </>

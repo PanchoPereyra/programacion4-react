@@ -20,7 +20,7 @@ Este repositorio reúne los ejercicios introductorios de React y las entregas pr
 
 Cada carpeta `practicaN` es una aplicación independiente y conserva el avance hasta esa entrega. En general, cada una incluye su propio `package.json`, configuración de Vite y TypeScript, carpeta `public/` y código de la aplicación en `src/`.
 
-En las prácticas de endpoints, `src/` contiene las vistas y componentes de la aplicación. Según la entrega, vas a encontrar archivos como `Acceso.tsx`, `Directorio.tsx`, `Ficha.tsx` y `AltaPersona.tsx`, además del punto de entrada `main.tsx` y los estilos. La primera práctica tiene una estructura inicial distinta, con `Inicio.tsx`, `Personas.tsx` y `FichaPersona.tsx`.
+En las prácticas de endpoints, `src/` contiene las vistas y componentes de la aplicación. Los archivos se encuentran con el nombre de: `Acceso.tsx`, `Directorio.tsx`, `Ficha.tsx` y `AltaPersona.tsx`, además del archivo principal `main.tsx` y los estilos.
 
 
 ## Ejecutar una práctica de endpoints
@@ -54,11 +54,3 @@ npm run dev
 ```
 
 Vite muestra en la terminal la dirección local para abrir en el navegador.
-
-## Comandos disponibles
-
-En cada proyecto se pueden usar los scripts definidos en su `package.json`, por ejemplo:
-
-- `npm run dev`: inicia el servidor local.
-- `npm run build`: verifica TypeScript y genera la versión de producción.
-- `npm run lint`: ejecuta el linter configurado para ese proyecto.

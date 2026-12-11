@@ -3,6 +3,9 @@ import { Ficha } from "./Ficha";
 
 type Persona = { id: number; name: string };
 
+const panel =
+  "mb-[18px] min-w-0 rounded-xl border border-[#dbe2e8] bg-white p-[22px]";
+
 export function Directorio({ token }: { token: string }) {
   const [personas, setPersonas] = useState<Persona[]>([]);
   const [nombre, setNombre] = useState("");
@@ -41,21 +44,67 @@ export function Directorio({ token }: { token: string }) {
 
   return (
     <>
-      <h1>{nombre ? `Hola, ${nombre}` : "Hola"}</h1>
-      <div className="dos-columnas">
-        <section className="panel">
-          <h2>Personas</h2>
-          <form className="busqueda" onSubmit={buscar}>
-            <input value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar nombre" />
-            <button>Buscar</button>
-            <button type="button" onClick={() => { setBusqueda(""); setRuta("/user"); }}>Limpiar</button>
+      <h1 className="my-[0.67em] text-[2em] font-bold">
+        {nombre ? `Hola, ${nombre}` : "Hola"}
+      </h1>
+      <div className="grid grid-cols-[1fr_1.5fr] items-start gap-[18px] max-[700px]:grid-cols-1">
+        <section className={panel}>
+          <h2 className="my-[0.83em] text-[1.5em] font-bold">Personas</h2>
+          <form
+            className="flex flex-wrap items-center gap-2"
+            onSubmit={buscar}
+          >
+            <input
+              className="min-w-0 flex-[1_1_150px] rounded-md border border-[#bcc7d0] px-[10px] py-[9px]"
+              value={busqueda}
+              onChange={(e) => setBusqueda(e.target.value)}
+              placeholder="Buscar nombre"
+            />
+            <button className="cursor-pointer rounded-md bg-[#325f8c] px-[14px] py-[9px] text-white">
+              Buscar
+            </button>
+            <button
+              className="cursor-pointer rounded-md bg-[#325f8c] px-[14px] py-[9px] text-white"
+              type="button"
+              onClick={() => {
+                setBusqueda("");
+                setRuta("/user");
+              }}
+            >
+              Limpiar
+            </button>
           </form>
-          {espera ? <p>Cargando...</p> : error ? <p className="alerta">{error}</p> :
-            personas.length ? <ul>{personas.map((p) => (
-              <li key={p.id}><button className="texto" onClick={() => setElegida(p.id)}>{p.name}</button></li>
-            ))}</ul> : <p>No se encontraron personas.</p>}
+          {espera ? (
+            <p className="my-4">Cargando...</p>
+          ) : error ? (
+            <p className="my-4 font-bold text-[#b3261e]">{error}</p>
+          ) : personas.length ? (
+            <ul className="m-0 list-none p-0">
+              {personas.map((p) => (
+                <li
+                  className="flex items-center justify-between gap-2 border-b border-[#edf0f2] py-[7px]"
+                  key={p.id}
+                >
+                  <button
+                    className="flex-1 cursor-pointer rounded-md border-0 bg-transparent px-1 py-2 text-left text-[#325f8c]"
+                    onClick={() => setElegida(p.id)}
+                  >
+                    {p.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="my-4">No se encontraron personas.</p>
+          )}
         </section>
-        <section className="panel">{elegida ? <Ficha token={token} id={elegida} /> : <p>Elige una persona.</p>}</section>
+        <section className={panel}>
+          {elegida ? (
+            <Ficha token={token} id={elegida} />
+          ) : (
+            <p className="my-4">Elige una persona.</p>
+          )}
+        </section>
       </div>
     </>
   );

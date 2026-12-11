@@ -39,20 +39,20 @@ export function FichaPersona({ token, id }: { token: string; id: number }) {
     consultar();
   }, [id, token]);
 
-  if (problema) return <p className="mensaje-error">{problema}</p>;
-  if (!persona) return <p>Cargando información...</p>;
+  if (problema) return <p className="my-4 font-bold text-[#b3261e]">{problema}</p>;
+  if (!persona) return <p className="my-4">Cargando información...</p>;
 
   return (
     <article>
-      <h2>{persona.name}</h2>
-      <dl>
-        <dt>Email</dt>
+      <h2 className="my-[0.83em] text-[1.5em] font-bold">{persona.name}</h2>
+      <dl className="my-4 grid grid-cols-[100px_1fr] gap-2">
+        <dt className="font-bold">Email</dt>
         <dd>{persona.email}</dd>
-        <dt>Edad</dt>
+        <dt className="font-bold">Edad</dt>
         <dd>{persona.age}</dd>
-        <dt>País</dt>
+        <dt className="font-bold">País</dt>
         <dd>{persona.country?.name || "Sin país"}</dd>
-        <dt>Roles</dt>
+        <dt className="font-bold">Roles</dt>
         <dd>{persona.roles.map((rol) => rol.name).join(", ") || "Sin roles"}</dd>
       </dl>
     </article>
